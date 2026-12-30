@@ -208,7 +208,7 @@ const TownTour = ({ night, onToggleNight, onWork, onOpenProject, onFail, goToRef
 const DESCRIPTION =
   'A small 3D town with one stop per project. Scroll or drive through the work of Ghufron Ainun Najib, fullstack developer in Semarang, Indonesia.';
 
-const SITE = 'https://ghufronainun.tech';
+const SITE = 'https://rahmat.mitasen.com';
 /** Where a project opens inside the town. */
 const pathOf = (p: ProjectStop) => `/town/${p.slug}`;
 /** The project's own page in GanOS: the address search engines should keep. */

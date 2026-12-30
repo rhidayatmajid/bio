@@ -1,0 +1,60 @@
+╔════════════════════════════════════════════════════════════════╗
+║     📝 MASS REPLACE NEEDED - Ghufron → Rahmat                 ║
+╚════════════════════════════════════════════════════════════════╝
+
+Saya sudah update beberapa file utama, tapi masih banyak referensi
+"Ghufron" di berbagai file yang perlu diganti secara massal.
+
+════════════════════════════════════════════════════════════════
+
+🔄 YANG SUDAH DIUPDATE:
+
+✅ src/data/profile.ts - Profile data
+✅ src/data/featuredProjects.ts - Projects  
+✅ src/hooks/usePageMeta.ts - Site metadata
+✅ src/pages/Town.tsx - Town site URL
+✅ index.html - Beberapa referensi
+
+════════════════════════════════════════════════════════════════
+
+⚠️ YANG MASIH PERLU DIGANTI:
+
+Masih ada 85+ referensi "Ghufron" di:
+- src/components/ (Header, Footer, OS components)
+- src/pages/ (About, Resume, Blog, etc)
+- index.html (JSON-LD schema)
+- docs/
+
+════════════════════════════════════════════════════════════════
+
+💡 SOLUSI CEPAT - FIND & REPLACE:
+
+Untuk mengganti semua sekaligus, saya rekomendasikan:
+
+1. Buka VS Code
+2. Tekan Ctrl+Shift+H (Find & Replace in Files)
+3. Find: Ghufron Ainun Najib
+   Replace: Rahmat Hidayat Majid
+4. Find: ghufronainun.tech
+   Replace: rahmat.mitasen.com
+5. Find: Ghufron
+   Replace: Rahmat
+6. Replace All!
+
+════════════════════════════════════════════════════════════════
+
+🖼️ FOTO & FAVICON:
+
+Lokasi file yang perlu diganti:
+- public/Photo.webp - Foto profil
+- public/favicon.svg - Favicon SVG
+- public/favicon.ico - Favicon ICO
+- public/apple-touch-icon.png - iOS icon
+- public/og-image.png - Social media image
+
+════════════════════════════════════════════════════════════════
+
+Mau saya lanjutkan replace manual satu per satu atau
+Anda mau pakai VS Code Find & Replace yang lebih cepat?
+
+════════════════════════════════════════════════════════════════

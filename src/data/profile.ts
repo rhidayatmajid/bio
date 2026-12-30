@@ -17,7 +17,7 @@ export const profile = {
   phone: '+62 xxx xxxx xxxx',
   website: 'https://mitasen.com',
   github: 'https://github.com/rhidayatmajid',
-  linkedin: 'https://www.linkedin.com',
+  linkedin: 'https://www.linkedin.com/in/rhidayatmajid/',
   saweria: 'https://saweria.co/rahmat',
 } as const;
 

@@ -2,9 +2,9 @@ import { useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { OsShellContext } from '@/components/os/OsShellContext';
 
-const SITE_URL = 'https://ghufronainun.tech';
+const SITE_URL = 'https://rahmat.mitasen.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
-const SITE_NAME = 'Ghufron Ainun Najib';
+const SITE_NAME = 'Rahmat Hidayat Majid';
 
 export interface PageMeta {
   /** Page title (50-60 chars ideal) */
@@ -160,7 +160,7 @@ export function usePageMeta(meta: PageMeta) {
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:url', url);
     upsertMeta('name', 'twitter:title', meta.title);
-    upsertMeta('name', 'twitter:creator', '@ghufronainun');
+    upsertMeta('name', 'twitter:creator', '@rhidayatmajid');
     if (description) upsertMeta('name', 'twitter:description', description);
     else removeMeta('name', 'twitter:description');
     upsertMeta('name', 'twitter:image', image);
