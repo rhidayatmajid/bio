@@ -34,7 +34,7 @@ export function Footer({ showCTA = true }: FooterProps) {
               <a href="https://github.com/Ghufrnainun" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 active:scale-[0.98]">
                 GitHub <ArrowUpRight className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-              <a href="https://www.linkedin.com/in/ghufronainunnajib/" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 active:scale-[0.98]">
+              <a href="https://www.linkedin.com/in/rhidayatmajid/" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 active:scale-[0.98]">
                 LinkedIn <ArrowUpRight className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <a href="mailto:ghufrnainunajib@gmail.com" className="group flex items-center gap-2 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 active:scale-[0.98]">
@@ -44,7 +44,7 @@ export function Footer({ showCTA = true }: FooterProps) {
           </div>
           
           <div className="mt-16 pt-8 border-t border-border/40 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-widest text-muted-foreground/60">
-            <p>© {new Date().getFullYear()} Ghufron Ainun Najib.</p>
+            <p>© {new Date().getFullYear()} Rahmat Hidayat Majid.</p>
             <div className="flex items-center gap-2">
               <span className="relative flex size-1.5" aria-hidden="true">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50" />

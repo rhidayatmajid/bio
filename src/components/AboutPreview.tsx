@@ -63,7 +63,7 @@ export function AboutPreview() {
               <p className="font-sans font-semibold text-primary uppercase tracking-wider text-[11px]">
                 (About & Craft)
               </p>
-              <p className="text-foreground/90 font-medium">Ghufron Ainun Najib</p>
+              <p className="text-foreground/90 font-medium">Rahmat Hidayat Majid</p>
               <p>Semarang, Indonesia</p>
             </div>
 

@@ -76,7 +76,7 @@ export function Header() {
           to="/"
           className="font-bold text-sm md:text-base text-foreground tracking-tight hover:text-primary transition-colors cursor-pointer select-none pl-1"
         >
-          Ghufron A.N.
+          Rahmat H.M.
         </Link>
 
         {/* Center: Navigation Links (Clean, No Nested Box) */}
@@ -131,7 +131,7 @@ export function Header() {
             to="/"
             className="font-bold text-sm text-foreground tracking-tight pl-1 hover:text-primary transition-colors"
           >
-            Ghufron A.N.
+            Rahmat H.M.
           </Link>
           <SheetTrigger asChild>
             <button
@@ -199,7 +199,7 @@ export function Header() {
                 </SheetClose>
                 <SheetClose asChild>
                   <a
-                    href="https://www.linkedin.com/in/ghufronainunnajib/"
+                    href="https://www.linkedin.com/in/rhidayatmajid/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-foreground hover:text-primary transition-[transform,color] duration-200 ease-out hover:scale-110 active:scale-[0.94]"
