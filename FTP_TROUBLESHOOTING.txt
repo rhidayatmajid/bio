@@ -1,0 +1,101 @@
+╔════════════════════════════════════════════════════════════════╗
+║       🔧 TROUBLESHOOTING FTP CONNECTION                       ║
+╚════════════════════════════════════════════════════════════════╝
+
+❌ Masih error ENOTFOUND setelah update secret
+
+Kemungkinan masalah:
+1. FTP server memblok GitHub Actions IP
+2. FTP server butuh passive mode atau port khusus
+3. Hosting menggunakan SFTP bukan FTP
+4. Ada typo tersembunyi di secret
+
+════════════════════════════════════════════════════════════════
+
+🔍 VERIFIKASI FTP CONNECTION:
+
+Mari test FTP connection dulu sebelum deploy:
+
+Buka FileZilla atau FTP client, test dengan:
+- Host: ftp.mitasen.com
+- Username: ayobimbe
+- Password: [password Anda]
+- Port: 21
+
+Apakah bisa connect?
+- ✅ YA = FTP server OK, masalah di GitHub Actions
+- ❌ TIDAK = FTP server atau credentials salah
+
+════════════════════════════════════════════════════════════════
+
+💡 SOLUSI ALTERNATIF - DEPLOYMENT METHODS:
+
+════════════════════════════════════════════════════════════════
+   OPSI A: GUNAKAN SFTP (lebih aman, lebih reliable)
+════════════════════════════════════════════════════════════════
+
+Banyak hosting modern pakai SFTP bukan FTP.
+
+Cek di cPanel:
+- Apakah ada menu "SSH Access" atau "SFTP"?
+- Port berapa yang digunakan? (22 untuk SFTP)
+
+Jika pakai SFTP, saya akan update workflow menggunakan
+SFTP Deploy Action yang lebih reliable.
+
+════════════════════════════════════════════════════════════════
+   OPSI B: MANUAL UPLOAD PERTAMA KALI
+════════════════════════════════════════════════════════════════
+
+Karena FTP bermasalah, kita bisa:
+1. Build di local
+2. Upload manual via cPanel File Manager
+3. Update nanti pakai Git Deploy cPanel (lebih mudah!)
+
+════════════════════════════════════════════════════════════════
+   OPSI C: GUNAKAN CPANEL GIT DEPLOY (RECOMMENDED!)
+════════════════════════════════════════════════════════════════
+
+cPanel modern punya fitur Git Deploy yang lebih mudah:
+
+1. Di cPanel, buka "Git Version Control"
+2. Klik "Create"
+3. Clone URL: https://github.com/rhidayatmajid/bio.git
+4. Path: public_html/rahmat (atau sesuai subdomain)
+5. Auto deploy on push!
+
+Ini lebih reliable daripada FTP!
+
+════════════════════════════════════════════════════════════════
+
+🎯 REKOMENDASI SAYA:
+
+Gunakan OPSI C (cPanel Git Deploy) karena:
+✅ Lebih mudah setup
+✅ Lebih cepat
+✅ Lebih reliable
+✅ Auto deploy on push
+✅ Tidak perlu FTP secrets
+
+════════════════════════════════════════════════════════════════
+
+📝 PERTANYAAN UNTUK ANDA:
+
+1. Apakah cPanel Anda punya menu "Git Version Control"?
+   [ ] Ada
+   [ ] Tidak ada
+   [ ] Tidak tahu
+
+2. Apakah Anda bisa test FTP dengan FileZilla?
+   [ ] Bisa connect
+   [ ] Tidak bisa connect
+   [ ] Belum coba
+
+3. Mau coba cara mana?
+   [ ] A - SFTP (saya update workflow)
+   [ ] B - Manual upload dulu
+   [ ] C - cPanel Git Deploy (paling mudah!)
+
+════════════════════════════════════════════════════════════════
+
+Beritahu saya pilihan Anda, dan saya akan guide step-by-step! 🚀

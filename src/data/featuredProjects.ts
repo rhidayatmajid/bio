@@ -24,166 +24,163 @@ export interface PortfolioProject {
 
 export const featuredProjects: PortfolioProject[] = [
   {
-    title: 'PB UNDIP Platform & Scoreboard',
-    slug: 'pbundip',
+    title: 'SAJAN Superapp (Smart Aceh Jaya Terdepan)',
+    slug: 'sajan',
     summary:
-      'Official athletic club portal and real-time tournament scoreboard suite built for Persatuan Bulutangkis Universitas Diponegoro, featuring reactive court synchronization, role-isolated PIN authentication, athlete registration, and Cloudflare R2 document storage.',
-    year: '2026',
-    role: 'Solo Developer',
-    team: { size: 1, label: 'Solo project' },
-    visibility: 'private',
+      'Integrated public service superapp for Aceh Jaya Government featuring SAJAN Lapor (public complaint system), digital village administration, real-time commodity prices, and strategic public data integration (BMKG weather, hospital bed availability, CCTV traffic).',
+    year: '2024-2026',
+    role: 'System Analyst & Lead Architect',
+    team: { size: 1, label: 'Lead Architect with development team' },
+    visibility: 'public',
     problem:
-      'Persatuan Bulutangkis Universitas Diponegoro needed a robust, all-in-one digital platform: a zero-latency live scoreboard that umpires can control from mobile devices with broadcast-grade videotron displays, paired with a secure athlete registration workflow and club administration.',
+      'Public services, complaint systems, village administration, and strategic data were scattered across different channels, making it difficult for citizens to access services and for leadership to evaluate performance.',
     why:
-      'I picked Convex partly to learn it. It is a cloud database that pushes every change to all open screens, much like a WebSocket, so the phone the umpire holds and the big display stay in step with no polling. The club now runs it at every tournament it holds.',
+      'Designed as a modular superapp architecture where Flutter mobile clients connect to a centralized API Gateway orchestrating internal services (SAJAN Lapor, Village Letters) and external data feeds (BMKG maritime, hospital, social aid, Siskeudes). This supports the Innovative Government Award (IGA) evaluation.',
     contributions: [
-      'Engineered the reactive real-time court scoring engine using Convex with rally-point rules, dynamic service court tracking, deuce capping, and state recovery.',
-      'Designed a custom multi-role authentication system featuring master PIN (SHA-256), temporary 6-digit access codes for event marshals with brute-force lockout, and WhatsApp auto-login dispatch.',
-      'Built the athlete registration pipeline supporting private document uploads to Cloudflare R2 via presigned URLs and administrative batch export to XLSX.',
-      'Developed responsive spectator scoreboard layouts (Modern TV broadcast, LED, Minimalist, Neon) optimized for zero-refresh videotron displays.',
+      'Architected integrated superapp system connecting multiple public services in one platform (Android, iOS & Web)',
+      'Designed SAJAN Lapor: complaint system with hierarchical disposition workflow to relevant SKPK and real-time status tracking',
+      'Modeled digital village administration workflow from village to district level',
+      'Designed real-time commodity price monitoring system (palm oil, patchouli, fisheries)',
+      'Integrated strategic public data: BMKG maritime weather, RSUD bed availability, CCTV traffic, Dana Desa transparency (Siskeudes), social aid status',
     ],
     outcomes: [
-      'Deployed to production at pbundip.web.id with reactive WebSocket subscriptions eliminating polling overhead.',
-      'Streamlined tournament court operations with dedicated umpire mobile controls and public videotron broadcasting.',
+      'Deployed to production supporting Innovative Government Award evaluation',
+      'Available on Google Play Store and App Store',
+      'Unified citizen access to multiple government services',
     ],
-    technologies: ['Next.js 16', 'React 19', 'TypeScript', 'Convex', 'Cloudflare R2', 'Tailwind CSS', 'Framer Motion'],
+    technologies: ['Flutter', 'Laravel', 'REST API', 'OAuth2', 'MySQL', 'SQL Server (Siskeudes)'],
+    color: '#1e40af',
+    demo: 'https://play.google.com/store/apps/details?id=com.diskominsaajay.sajan&hl=id',
+  },
+  {
+    title: 'SIGOE SSO - Single Sign-On Portal',
+    slug: 'sigoe',
+    summary:
+      'Centralized Identity Provider and unified RBAC management system implementing OAuth2/OIDC standards to integrate all SKPK digital applications across Aceh Jaya Government.',
+    year: '2024-2026',
+    role: 'System Analyst & Identity Architect',
+    team: { size: 1, label: 'Lead Architect' },
+    visibility: 'public',
+    problem:
+      'Each SKPK application managed its own user tables and login mechanisms, creating security risks with credential duplication and hindering cross-system SPBE integration.',
+    why:
+      'Standardized authentication protocol (OAuth2/OIDC) allows ASN to use one verified identity to access the entire Aceh Jaya Government application ecosystem. Separates authentication (who is the user) from authorization (specific access rights per SKPK application/module).',
+    contributions: [
+      'Designed Centralized Identity Provider (IdP) with OAuth2/OIDC protocol standardization',
+      'Architected granular RBAC matrix separating authentication and authorization',
+      'Implemented security & audit logging: login activity tracking, token lifecycle management, centralized access revocation',
+      'Eliminated credential duplication across SKPK applications',
+    ],
+    outcomes: [
+      'Deployed at sigoe.acehjayakab.go.id as single authentication point',
+      'Unified identity management for all government digital services',
+      'Enhanced security compliance for SPBE interoperability',
+    ],
+    technologies: ['OAuth2', 'OIDC', 'Laravel', 'MySQL', 'RBAC', 'JWT'],
+    color: '#0f172a',
+    demo: 'https://sigoe.acehjayakab.go.id',
+  },
+  {
+    title: 'TAJAGA - Performance Monitoring System',
+    slug: 'tajaga',
+    summary:
+      'Regional performance monitoring and evaluation system with Key Performance Indicator (IKU) modeling, multi-level validation workflow, and executive analytics dashboard for Aceh Jaya Government.',
+    year: '2024-2026',
+    role: 'System Analyst & Database Architect',
+    team: { size: 1, label: 'Lead Architect' },
+    visibility: 'public',
+    problem:
+      'Manual performance reporting process made it difficult to compile performance reports and monitor KPIs periodically by regional leadership.',
+    why:
+      'Transformed manual compilation into structured indicator-based digital reporting workflow that can be monitored regularly by regional leadership. ERD design maps strategic goals, periodic targets, physical/budget realization, and supporting documents.',
+    contributions: [
+      'Designed IKU matrix modeling & performance cascading: measurable relationship structure of targets and realization across work units',
+      'Architected multi-level verification workflow: mechanism for validating supporting evidence and hierarchical approval before publication',
+      'Built executive dashboard: visualization of achievement levels per SKPK to accelerate performance evaluation decisions',
+      'Modeled relational entities: strategic goals, periodic targets, physical/budget realization, supporting documents',
+    ],
+    outcomes: [
+      'Deployed at tajaga.acehjayakab.go.id',
+      'Streamlined performance reporting workflow',
+      'Real-time performance monitoring for regional leadership',
+    ],
+    technologies: ['Laravel', 'MySQL', 'Chart.js', 'RESTful API'],
+    color: '#0369a1',
+    demo: 'https://tajaga.acehjayakab.go.id',
+  },
+  {
+    title: 'MEUPAKAT & Village Data Ecosystem',
+    slug: 'meupakat',
+    summary:
+      'Digital collaboration and deliberation platform with information architecture design and village financial data synchronization (Siskeudes & Siswaskeudes) using SQL Server Management Studio.',
+    year: '2024-2026',
+    role: 'System Analyst & Information Architect',
+    team: { size: 1, label: 'Lead Architect' },
+    visibility: 'public',
+    problem:
+      'Regional government needed structured digital collaboration platform and consolidated village financial data for transparency and audit.',
+    contributions: [
+      'Designed information architecture, user & system flow, and interface structure for MEUPAKAT digital deliberation platform',
+      'Mapped participation flow, deliberation result documentation, and regional policy follow-up',
+      'Managed Siskeudes & Siswaskeudes database: SQL Server (SSMS) schema consolidation for village financial transparency and audit',
+      'Integrated village financial data into public service ecosystem',
+    ],
+    outcomes: [
+      'Deployed MEUPAKAT platform for regional stakeholder collaboration',
+      'Centralized village financial data management with SQL Server',
+      'Enhanced Dana Desa transparency through data integration',
+    ],
+    technologies: ['Laravel', 'SQL Server', 'SSMS', 'MySQL', 'RESTful API'],
+    color: '#475569',
+  },
+  {
+    title: 'Mitasen.com - Micro-SaaS Platform',
+    slug: 'mitasen',
+    summary:
+      'High-performance micro-SaaS platform providing daily document conversion utilities, vector logo brand asset catalog, and ready-to-use digital templates with modern web architecture.',
+    year: '2026',
+    role: 'Founder & Principal Product Architect',
+    team: { size: 1, label: 'Solo project' },
+    visibility: 'public',
+    problem:
+      'Need for fast, reliable document conversion tools and design assets accessible through high-performance web platform.',
+    contributions: [
+      'Architected micro-SaaS platform with modern web stack',
+      'Developed document conversion utilities for daily use',
+      'Built vector logo repository for brand assets',
+      'Created digital template catalog ready for production',
+    ],
+    outcomes: [
+      'Deployed at mitasen.com with high-performance architecture',
+      'Serving users with fast document processing',
+    ],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    color: '#0284c7',
+    demo: 'https://mitasen.com',
+  },
+  {
+    title: 'Ayobimbel.com - EdTech Platform',
+    slug: 'ayobimbel',
+    summary:
+      'Digital tutoring and online learning evaluation platform to digitize material management and student exercises.',
+    year: '2020-2022',
+    role: 'Full-Stack Developer',
+    team: { size: 1, label: 'Solo project' },
+    visibility: 'public',
+    problem:
+      'Tutoring centers needed digital platform to manage learning materials and student evaluations efficiently.',
+    contributions: [
+      'Developed full-stack EdTech platform for tutoring management',
+      'Built material management system for educators',
+      'Created online evaluation and exercise tracking features',
+    ],
+    outcomes: [
+      'Deployed at ayobimbel.com',
+      'Digitized tutoring workflow for multiple centers',
+    ],
+    technologies: ['Laravel', 'MySQL', 'Bootstrap', 'jQuery'],
     color: '#059669',
-    image: '/pbundip.webp',
-    gallery: ['/pbundip.webp'],
-    demo: 'https://pbundip.web.id/',
-  },
-  {
-    title: 'TempeMail',
-    slug: 'tempe-mail',
-    summary:
-      'Disposable email service that runs entirely on Cloudflare Workers. Multi-domain, no VPS, no SMTP server, with a REST API, webhooks, and an MCP server for AI agents.',
-    year: '2026',
-    role: 'Solo Developer',
-    team: { size: 1, label: 'Solo project' },
-    visibility: 'public',
-    problem:
-      'Temp mail services are usually slow, single-domain, or closed-source. I wanted one that is self-hosted, multi-domain, and costs nothing to run.',
-    why:
-      'It had to cost nothing to run. A VPS is a monthly bill and a mail server to look after, so it all sits on the Cloudflare free tier: Email Routing hands each incoming mail to one Worker and D1 stores it. Adding a domain is not manual work either. One setup script creates the database and the catch-all routing rule for every domain on the list, and it is safe to run again.',
-    contributions: [
-      'Built the worker, email ingestion, and auto-provisioning for 20+ domains.',
-      'Designed the REST API, HMAC-signed webhook delivery, and MCP server.',
-      'Shipped a dark-theme vanilla JS frontend with inbox search and API key management.',
-    ],
-    outcomes: [
-      'Runs on the Cloudflare edge with zero server cost.',
-      '110 tests passing across 20+ live domains.',
-    ],
-    technologies: ['TypeScript', 'Cloudflare Workers', 'D1', 'Hono'],
-    color: '#fb923c',
-    image: '/tempemail.webp',
-    gallery: ['/tempemail.webp'],
-    repository: 'https://github.com/Ghufrnainun/tempe-mail',
-    demo: 'https://temp.ghufronainun.tech',
-  },
-  /** Curated Design (2026-09) */
-  {
-    title: 'Curated Design',
-    slug: 'curated-design',
-    summary:
-      'A curated directory of design resources for AI coding, with component libraries, design systems, design inspiration, dev tools, and AI prompts. Content lives in plain markdown so anyone can contribute.',
-    year: '2026',
-    role: 'Solo Developer',
-    team: { size: 1, label: 'Solo project' },
-    visibility: 'public',
-    problem:
-      'Design resource lists are scattered across tweets, bookmarks, and newsletters. I wanted one searchable place where each entry links straight to the source, built so it is easy to extend.',
-    contributions: [
-      'Built the React + Vite site with search, category filter chips, sub-grouped sections, and a dark/light theme.',
-      'Designed the markdown-first pipeline: resources are plain markdown files parsed at build time, so adding a link is a one-line edit.',
-      'Added CI deploy to Cloudflare Pages with unit tests for the parser and filter logic.',
-    ],
-    outcomes: [
-      '505 resources across 5 categories, all links verified live before shipping.',
-      'Open contribution flow with PR templates and triage labels on GitHub.',
-    ],
-    technologies: ['React', 'Vite', 'Markdown', 'Cloudflare Pages', 'GitHub Actions'],
-    color: '#d9480f',
-    image: '/curated-design.webp',
-    gallery: ['/curated-design.webp'],
-    repository: 'https://github.com/Ghufrnainun/curated-design',
-    demo: 'https://design.ghuf.app',
-  },
-  {
-    title: 'SewaInAja',
-    slug: 'sewainaja',
-    summary:
-      'A rental platform spanning a Flutter mobile experience and a Next.js 16 admin and API surface, built with TypeScript 5, Firebase, and Midtrans.',
-    year: '2026',
-    role: 'Fullstack Developer',
-    team: { size: 4, label: '4-person team' },
-    visibility: 'public',
-    problem:
-      'The product needed one connected workflow for renters, owners, administrators, and payment handling across mobile and web surfaces.',
-    contributions: [
-      'Built customer-facing mobile flows with Flutter.',
-      'Worked across the Next.js 16 administration and API surface with TypeScript 5.',
-      'Integrated Firebase services and Midtrans payment handling.',
-    ],
-    outcomes: [
-      'Connected the mobile product with the administration workflow.',
-      'Delivered the project as a shared, publicly documented codebase.',
-    ],
-    technologies: ['Flutter', 'Next.js 16', 'TypeScript 5', 'Firebase', 'Midtrans'],
-    color: '#14b8a6',
-    image: '/sewainaja.webp',
-    gallery: ['/sewainaja.webp'],
-    repository: 'https://github.com/sewainaja-pbl',
-  },
-  {
-    title: 'LSP Polines Certification Platform',
-    slug: 'lsp-polines',
-    summary:
-      'A certification website developed with a five-person team, with ownership across team leadership, authentication, and Git workflow setup.',
-    year: '2025',
-    role: 'Team Lead',
-    team: { size: 5, label: '5-person team' },
-    visibility: 'private',
-    problem:
-      'The team needed to deliver a certification platform while keeping authentication work and collaborative development coordinated.',
-    contributions: [
-      'Led a five-person team through analysis, design, and implementation.',
-      'Developed the authentication module.',
-      'Set up repository rules, branching strategy, and the shared Git workflow.',
-    ],
-    outcomes: [
-      'Delivered the certification website as a coordinated team project.',
-      'Established a repeatable contribution workflow for the development team.',
-    ],
-    technologies: ['Laravel', 'Livewire', 'Tailwind CSS', 'MySQL'],
-    color: '#22d3c5',
-    image: '/lsp-polines.webp',
-    gallery: ['/lsp-polines.webp'],
-  },
-  {
-    title: 'IMPP Organization Website',
-    slug: 'impp-website',
-    summary:
-      'The public website and CMS for Ikatan Mahasiswa Pemalang Polines, built independently with tools for managing organization content.',
-    year: '2025',
-    role: 'Solo Developer',
-    team: { size: 1, label: 'Solo project' },
-    visibility: 'private',
-    problem:
-      'The organization needed a maintained public presence and a practical way to update its structure, activities, and gallery.',
-    contributions: [
-      'Designed and developed the public-facing website independently.',
-      'Built the CMS and administration workflow for organization content.',
-      'Implemented content management for activities, structure, and the gallery.',
-    ],
-    outcomes: [
-      'Published the organization website for public access.',
-      'Centralized routine website updates in a dedicated CMS.',
-    ],
-    technologies: ['Laravel', 'MySQL', 'Tailwind CSS'],
-    image: '/impp-screenshot.webp',
-    gallery: ['/impp-screenshot.webp'],
-    color: '#38bdf8',
+    demo: 'https://ayobimbel.com',
   },
 ];
 

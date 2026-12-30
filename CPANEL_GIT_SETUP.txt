@@ -1,0 +1,143 @@
+╔════════════════════════════════════════════════════════════════╗
+║       🎯 CPANEL GIT DEPLOY SETUP GUIDE                        ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ File konfigurasi sudah di-push ke GitHub!
+✅ .cpanel.yml - cPanel deployment hook
+✅ deploy.sh - Build script untuk React app
+
+════════════════════════════════════════════════════════════════
+
+📋 LANGKAH-LANGKAH DI CPANEL:
+
+════════════════════════════════════════════════════════════════
+STEP 1: CEK PATH SUBDOMAIN
+════════════════════════════════════════════════════════════════
+
+1. Di cPanel, buka menu "Subdomains"
+2. Cari subdomain "rahmat" 
+3. Lihat kolom "Document Root"
+4. Catat path-nya, contoh:
+   - /home/ayobimbe/public_html/rahmat
+   - /home/ayobimbe/public_html/subdomain/rahmat
+   - Atau path lainnya
+
+📝 Document Root Anda: _______________________________
+
+════════════════════════════════════════════════════════════════
+STEP 2: CREATE GIT REPOSITORY
+════════════════════════════════════════════════════════════════
+
+1. Buka cPanel → "Git Version Control"
+2. Klik tombol "Create"
+3. Isi form:
+
+   Clone URL:
+   https://github.com/rhidayatmajid/bio.git
+
+   Repository Path: 
+   [masukkan Document Root dari STEP 1]
+   Contoh: public_html/rahmat
+
+   Repository Name: (optional)
+   bio
+
+4. Klik "Create"
+
+⏳ Tunggu proses clone selesai (1-2 menit)
+
+════════════════════════════════════════════════════════════════
+STEP 3: PULL/UPDATE REPOSITORY
+════════════════════════════════════════════════════════════════
+
+Setelah repository di-create:
+
+1. Di halaman Git Version Control
+2. Cari repository "bio" yang baru dibuat
+3. Klik tombol "Manage"
+4. Klik tombol "Update from Remote" atau "Pull"
+
+Ini akan download semua file termasuk .cpanel.yml
+
+════════════════════════════════════════════════════════════════
+STEP 4: BUILD PROJECT MANUAL PERTAMA KALI
+════════════════════════════════════════════════════════════════
+
+Karena ini React app, perlu di-build dulu.
+
+OPSI A: Via SSH (jika ada akses SSH)
+-------------------------------------
+ssh ke server, lalu:
+
+cd /home/ayobimbe/public_html/rahmat
+npm install
+npm run build
+
+OPSI B: Via Terminal di cPanel (jika ada)
+------------------------------------------
+Beberapa cPanel punya Terminal/Shell Access:
+1. Buka "Terminal" di cPanel
+2. Jalankan:
+   cd public_html/rahmat
+   npm install
+   npm run build
+
+OPSI C: Build di Local & Upload
+--------------------------------
+1. Di komputer Anda:
+   npm run build
+
+2. Upload folder dist/ via cPanel File Manager ke:
+   public_html/rahmat/
+
+════════════════════════════════════════════════════════════════
+STEP 5: CEK WEBSITE
+════════════════════════════════════════════════════════════════
+
+Buka browser:
+🌐 https://rahmat.mitasen.com
+📄 https://rahmat.mitasen.com/cv.html
+
+════════════════════════════════════════════════════════════════
+
+💡 CATATAN PENTING:
+
+1. Karena ini React SPA, pastikan ada file .htaccess:
+   
+   <IfModule mod_rewrite.c>
+     RewriteEngine On
+     RewriteBase /
+     RewriteRule ^index\.html$ - [L]
+     RewriteCond %{REQUEST_FILENAME} !-f
+     RewriteCond %{REQUEST_FILENAME} !-d
+     RewriteRule . /index.html [L]
+   </IfModule>
+
+2. File hasil build ada di folder dist/
+   Jika subdomain root adalah public_html/rahmat/
+   Maka isi dist/ harus di copy ke sana
+
+3. Auto deploy on push belum jalan sampai build pertama selesai
+
+════════════════════════════════════════════════════════════════
+
+📝 STATUS CHECKLIST:
+
+[ ] STEP 1: Cek Document Root subdomain
+[ ] STEP 2: Create Git repository di cPanel
+[ ] STEP 3: Pull/Update from remote
+[ ] STEP 4: Build project (npm install & npm run build)
+[ ] STEP 5: Cek website live
+
+════════════════════════════════════════════════════════════════
+
+🚀 NEXT ACTION:
+
+Silakan ikuti STEP 1-5 di atas, lalu beritahu saya:
+- Di step berapa Anda sekarang?
+- Ada kendala atau error?
+- Sudah berhasil atau belum?
+
+Saya siap bantu! 💪
+
+════════════════════════════════════════════════════════════════

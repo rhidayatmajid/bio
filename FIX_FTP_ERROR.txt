@@ -1,0 +1,108 @@
+╔════════════════════════════════════════════════════════════════╗
+║          🔧 FIX FTP SERVER ERROR                              ║
+╚════════════════════════════════════════════════════════════════╝
+
+❌ ERROR: Server tidak ditemukan (ENOTFOUND)
+
+Ini berarti FTP_SERVER yang Anda masukkan salah atau tidak valid.
+
+════════════════════════════════════════════════════════════════
+
+🔍 CARA CARI FTP SERVER YANG BENAR:
+
+OPSI 1: Di cPanel - Halaman Utama
+-----------------------------------
+1. Buka cPanel Anda
+2. Lihat bagian kanan atas "General Information"
+3. Cari "Shared IP Address" atau "Server Name"
+4. Contoh: 
+   - 103.xxx.xxx.xxx (IP Address)
+   - server123.mitasen.com
+   - cp.mitasen.com
+
+OPSI 2: Di cPanel - FTP Accounts
+---------------------------------
+1. Cari menu "FTP Accounts" di cPanel
+2. Jika sudah ada FTP account, akan tertulis:
+   "FTP Hostname: ftp.yourdomain.com"
+3. Copy hostname tersebut
+
+OPSI 3: Cek Email Hosting
+--------------------------
+Biasanya ada email welcome dari hosting provider
+yang berisi:
+- FTP Server / Hostname
+- FTP Username
+- FTP Password
+
+════════════════════════════════════════════════════════════════
+
+📋 FORMAT FTP SERVER YANG BENAR:
+
+✅ BENAR:
+   - ftp.mitasen.com
+   - cp.mitasen.com
+   - server.mitasen.com
+   - 103.14.25.36 (IP Address)
+   - s123.hosting.com
+
+❌ SALAH:
+   - https://ftp.mitasen.com (jangan pakai https://)
+   - ftp://ftp.mitasen.com (jangan pakai ftp://)
+   - www.mitasen.com (ini bukan FTP server)
+   - mitasen.com (domain saja tidak cukup)
+
+════════════════════════════════════════════════════════════════
+
+🔧 CARA UPDATE FTP_SERVER SECRET:
+
+1. Buka: https://github.com/rhidayatmajid/bio/settings/secrets/actions
+
+2. Cari "FTP_SERVER" di list
+
+3. Klik tombol "Update" atau hapus dan buat baru
+
+4. Masukkan FTP Server yang BENAR dari cPanel
+
+5. Klik "Update secret"
+
+════════════════════════════════════════════════════════════════
+
+💡 CARA CEK FTP SERVER BENAR:
+
+Anda bisa test dengan FileZilla atau FTP client:
+- Host: [FTP Server yang baru]
+- Username: [FTP Username Anda]
+- Password: [FTP Password Anda]
+- Port: 21
+
+Jika bisa connect = FTP Server benar!
+
+════════════════════════════════════════════════════════════════
+
+📝 INFORMASI YANG SAYA BUTUHKAN:
+
+Tolong cek di cPanel dan berikan:
+
+1. FTP Server yang benar: _______________________
+   (dari General Information atau FTP Accounts)
+
+2. Konfirmasi FTP Username: _______________________
+
+3. Upload path di server: _______________________
+   (public_html/ atau www/ atau lainnya?)
+
+════════════════════════════════════════════════════════════════
+
+🚀 SETELAH UPDATE SECRET:
+
+Deployment akan otomatis retry, ATAU Anda bisa:
+
+1. Buka: https://github.com/rhidayatmajid/bio/actions
+2. Klik workflow yang failed
+3. Klik tombol "Re-run all jobs"
+
+════════════════════════════════════════════════════════════════
+
+Silakan cek cPanel sekarang dan beritahu saya FTP Server yang benar!
+Saya akan bantu update konfigurasinya! 🔧
