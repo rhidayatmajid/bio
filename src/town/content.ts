@@ -149,7 +149,7 @@ const start = story({
   building: 'start',
   color: 'yellow',
   kicker: 'about',
-  heading: "Hi, I'm *Ghufron.*",
+  heading: "Hi, I'm *Rahmat.*",
   body: 'I build websites and the systems under them. Mostly alone, sometimes leading a team. Every block along the road is one day of my GitHub year: the taller and darker blue it stands, the more I committed that day.',
 });
 

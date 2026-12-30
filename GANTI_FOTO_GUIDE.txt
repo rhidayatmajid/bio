@@ -1,0 +1,69 @@
+╔════════════════════════════════════════════════════════════════╗
+║          📸 CARA GANTI FOTO - STEP BY STEP                    ║
+╚════════════════════════════════════════════════════════════════╝
+
+LANGKAH-LANGKAH:
+
+1️⃣ DOWNLOAD FOTO DARI LINKEDIN
+   - Buka profil LinkedIn Anda
+   - Klik foto profil
+   - Klik kanan → Save image as
+   - Simpan di Downloads
+
+2️⃣ CONVERT KE WEBP
+   - Buka browser: https://www.iloveimg.com/convert-to-webp
+   - Upload foto yang baru di-download
+   - Klik "Convert to WEBP"
+   - Download hasil convert
+
+3️⃣ RENAME FILE
+   - Rename file hasil convert menjadi: Photo.webp
+   - Pastikan nama persis: Photo.webp (huruf P besar)
+
+4️⃣ REPLACE FILE LAMA
+   - Buka folder: C:\Users\rhida\Playground\cv\public\
+   - Cari file Photo.webp yang lama
+   - Delete atau backup file lama
+   - Copy Photo.webp yang baru ke folder ini
+   - Replace/Overwrite jika diminta
+
+5️⃣ BERITAHU SAYA "SUDAH"
+   - Setelah foto diganti, beritahu saya
+   - Saya akan lanjutkan:
+     ✅ Replace sisa text "Ghufron"
+     ✅ Build project
+     ✅ Siap upload ke server
+
+════════════════════════════════════════════════════════════════
+
+📁 LOKASI FILE:
+
+Folder: C:\Users\rhida\Playground\cv\public\
+File yang perlu diganti:
+├── Photo.webp ⭐ (PRIORITAS - foto profil utama)
+├── og-image.png (opsional - social media share)
+├── favicon.svg (opsional - browser icon)
+└── apple-touch-icon.png (opsional - iOS icon)
+
+Minimal ganti Photo.webp dulu, yang lain bisa belakangan.
+
+════════════════════════════════════════════════════════════════
+
+💡 TIPS:
+
+- Foto sebaiknya square (1:1 ratio)
+- Min 400x400px, ideal 800x800px
+- Background clean/solid color
+- Wajah terlihat jelas
+
+════════════════════════════════════════════════════════════════
+
+⏳ SAYA TUNGGU...
+
+Setelah selesai ganti foto, ketik "SUDAH" dan saya akan:
+1. ✅ Replace semua sisa referensi "Ghufron"
+2. ✅ Commit & push ke GitHub
+3. ✅ Build production
+4. ✅ Siap upload ke rahmat.mitasen.com
+
+════════════════════════════════════════════════════════════════

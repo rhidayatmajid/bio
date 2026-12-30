@@ -1,0 +1,57 @@
+╔════════════════════════════════════════════════════════════════╗
+║          📋 FINAL CHECKLIST - TINGGAL 3 LANGKAH               ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ SUDAH SELESAI (90%):
+
+✅ Profile data: Rahmat Hidayat Majid
+✅ Experience: Diskominsa Aceh Jaya, Mitasen.com, Univ. Malikussaleh
+✅ Projects: SAJAN, SIGOE, TAJAGA, MEUPAKAT
+✅ Skills updated
+✅ LinkedIn: linkedin.com/in/rhidayatmajid/
+✅ Domain references: rahmat.mitasen.com
+✅ index.html updated
+✅ Main components updated
+
+════════════════════════════════════════════════════════════════
+
+⏳ TINGGAL 3 LANGKAH:
+
+LANGKAH 1: GANTI FOTO MANUAL
+----------------------------
+Foto LinkedIn tidak bisa di-download otomatis.
+
+Cara manual (5 menit):
+1. Download foto dari LinkedIn ke komputer
+2. Buka: https://www.iloveimg.com/convert-to-webp
+3. Convert foto ke .webp
+4. Rename jadi: Photo.webp
+5. Copy ke: C:\Users\rhida\Playground\cv\public\
+6. Replace file yang lama
+
+LANGKAH 2: CLEAN UP SISA REFERENCES
+------------------------------------
+Masih ada ~20 referensi "Ghufron" di:
+- src/pages/Town.tsx (intro text)
+- src/components/os/ (menu, notifications)
+- Docs files (tidak penting)
+
+Saya bisa replace sekarang atau skip jika tidak terlalu penting.
+
+LANGKAH 3: BUILD & UPLOAD
+--------------------------
+npm run build
+Upload dist/ ke rahmat.mitasen.com
+
+════════════════════════════════════════════════════════════════
+
+💡 OPSI CEPAT:
+
+Mau saya:
+A. Skip foto dulu, replace text sisanya, build & siap upload?
+B. Tunggu Anda ganti foto dulu baru lanjut?
+C. Skip semua, langsung build dengan data sekarang?
+
+════════════════════════════════════════════════════════════════
+
+Pilih A, B, atau C?

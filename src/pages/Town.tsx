@@ -206,7 +206,7 @@ const TownTour = ({ night, onToggleNight, onWork, onOpenProject, onFail, goToRef
 };
 
 const DESCRIPTION =
-  'A small 3D town with one stop per project. Scroll or drive through the work of Ghufron Ainun Najib, fullstack developer in Semarang, Indonesia.';
+  'A small 3D town with one stop per project. Scroll or drive through the work of Rahmat Hidayat Majid, System Analyst & Enterprise Architect in Aceh, Indonesia.';
 
 const SITE = 'https://rahmat.mitasen.com';
 /** Where a project opens inside the town. */
@@ -228,7 +228,7 @@ const workOf = (p: ProjectStop) => ({
 /** The six projects as structured data, so a crawler reads them as a list of works and not just page text. */
 const PROJECT_LIST = {
   '@type': 'ItemList',
-  name: 'Projects by Ghufron Ainun Najib',
+  name: 'Projects by Rahmat Hidayat Majid',
   itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: workOf(p) })),
 };
 
@@ -258,8 +258,8 @@ const Town = () => {
 
   usePageMeta({
     title: project
-      ? `${project.name}: ${project.role}, ${project.year} | Ghufron Ainun Najib`
-      : 'Ghufron Town: drive through my work | Ghufron Ainun Najib',
+      ? `${project.name}: ${project.role}, ${project.year} | Rahmat Hidayat Majid`
+      : 'Rahmat Town: drive through my work | Rahmat Hidayat Majid',
     description: project ? `${project.summary} Built with ${project.stack.join(', ')}.` : DESCRIPTION,
     // a project's sheet here repeats its GanOS page, so that page is the canonical one
     canonicalPath: project ? pageOf(project) : '/town',

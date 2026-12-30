@@ -29,13 +29,13 @@ const Resume = () => {
   };
 
   usePageMeta({
-    title: 'Resume | Ghufron Ainun Najib — Software Developer',
+    title: 'Resume | Rahmat Hidayat Majid — System Analyst & Enterprise Architect',
     description:
-      'Resume of Ghufron Ainun Najib: Computer Engineering student and developer building web and mobile products with Flutter, TypeScript, and Node.js.',
+      'Resume of Rahmat Hidayat Majid: System Analyst and Enterprise Architect specializing in E-Government Digital Transformation, SPBE Interoperability, and Full-Stack Development.',
     canonicalPath: '/resume',
     jsonLd: {
       '@type': 'ProfilePage',
-      name: 'Resume — Ghufron Ainun Najib',
+      name: 'Resume — Rahmat Hidayat Majid',
       url: 'https://ghufronainun.tech/resume',
       description:
         'Resume of Ghufron Ainun Najib: Computer Engineering student and developer building web and mobile products with Flutter, TypeScript, and Node.js.',

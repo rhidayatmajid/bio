@@ -12,13 +12,13 @@ export default function Blog() {
   );
 
   usePageMeta({
-    title: 'Writing Log | Ghufron Ainun Najib',
+    title: 'Writing Log | Rahmat Hidayat Majid',
     description:
-      'Notes and write-ups on full-stack development, TypeScript, and shipping web products — by Ghufron Ainun Najib.',
+      'Notes and write-ups on system analysis, enterprise architecture, and E-Government digital transformation — by Rahmat Hidayat Majid.',
     canonicalPath: '/blog',
     jsonLd: {
       '@type': 'Blog',
-      name: 'Ghufron Ainun Najib — Writing Log',
+      name: 'Rahmat Hidayat Majid — Writing Log',
       url: 'https://ghufronainun.tech/blog',
       description:
         'Notes and write-ups on full-stack development, TypeScript, and shipping web products — by Ghufron Ainun Najib.',
