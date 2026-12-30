@@ -1,0 +1,82 @@
+╔════════════════════════════════════════════════════════════════╗
+║          📸 FOTO & FAVICON - PERLU DIGANTI                     ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ TEXT SUDAH DIUPDATE:
+- index.html - Semua referensi Ghufron → Rahmat
+- src/components/Header.tsx - Rahmat H.M.
+- src/components/Footer.tsx - Rahmat Hidayat Majid
+- src/hooks/usePageMeta.ts - rahmat.mitasen.com
+- LinkedIn updated ke: linkedin.com/in/rhidayatmajid/
+
+════════════════════════════════════════════════════════════════
+
+🖼️ FILE GAMBAR YANG PERLU DIGANTI:
+
+1. public/Photo.webp
+   - Foto profil yang muncul di website
+   - Ganti dengan foto Anda (LinkedIn photo)
+   
+2. public/og-image.png  
+   - Open Graph image untuk social media share
+   - Size: 1200x630px
+   
+3. public/favicon.svg
+   - Favicon SVG untuk browser tab
+   
+4. public/favicon.ico
+   - Favicon ICO legacy format
+   
+5. public/apple-touch-icon.png
+   - iOS home screen icon (180x180px)
+
+6. public/brand-logo.svg
+   - Logo brand
+
+════════════════════════════════════════════════════════════════
+
+💡 CARA GANTI FOTO:
+
+OPSI 1: Manual via File Explorer
+---------------------------------
+1. Download foto dari LinkedIn
+2. Rename jadi Photo.webp
+3. Copy ke: C:\Users\rhida\Playground\cv\public\
+4. Replace yang lama
+
+OPSI 2: Saya bantu convert & resize
+------------------------------------
+Berikan foto Anda dan saya akan:
+✅ Resize ke ukuran yang tepat
+✅ Convert ke format .webp
+✅ Generate favicon dari foto
+✅ Create OG image untuk social media
+
+════════════════════════════════════════════════════════════════
+
+📝 STATUS SAAT INI:
+
+✅ Profile data: Rahmat Hidayat Majid
+✅ Projects: SAJAN, SIGOE, TAJAGA, etc
+✅ Skills & Experience updated
+✅ LinkedIn: linkedin.com/in/rhidayatmajid/
+✅ Domain: rahmat.mitasen.com
+⏳ Foto masih Ghufron (perlu diganti)
+⏳ Favicon masih Ghufron (perlu diganti)
+
+════════════════════════════════════════════════════════════════
+
+🚀 NEXT STEPS:
+
+1. Ganti foto profil (Photo.webp)
+2. Update favicon & icons
+3. Rebuild: npm run build
+4. Push ke GitHub
+5. Upload ke rahmat.mitasen.com
+
+════════════════════════════════════════════════════════════════
+
+Mau saya bantu generate foto & favicon atau Anda mau ganti manual?
+Jika punya foto, kirim ke saya dan saya akan process!
+
+════════════════════════════════════════════════════════════════
