@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahmat Hidayat Majid — Principal System Analyst & E-Government Enterprise Architect</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome untuk Ikon Profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        slate: {
+                            900: '#0f172a',
+                        },
+                        accent: {
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pengaturan tipografi dasar */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Animasi transisi halus untuk filter portofolio */
+        .portfolio-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-card.hidden-card {
+            display: none;
+        }
+
+        /* Gaya Modal */
+        #case-study-modal {
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        /* Gaya khusus cetak / Simpan ke PDF (@media print) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 11mm 13mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 9.5pt;
+                line-height: 1.42;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #cbd5e1 !important;
+            }
+            main {
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                space-y: 1rem !important;
+            }
+            section {
+                padding-top: 0.75rem !important;
+                padding-bottom: 0.75rem !important;
+            }
+            .experience-item, .portfolio-card, .skill-box, .aceh-jaya-card, .arch-diagram-box {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 0.65rem !important;
+            }
+            /* Tampilkan semua kartu portofolio saat mencetak */
+            .portfolio-card.hidden-card {
+                display: flex !important;
+            }
+            #portfolio-grid, #skills-grid, #aceh-jaya-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.65rem !important;
+            }
+            a {
+                text-decoration: none !important;
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Navigasi Utama (Sticky, disembunyikan saat print) -->
+    <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Inisial -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-display font-bold text-sm tracking-wider group-hover:bg-blue-800 transition-colors">
+                        RHM
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-slate-900 text-sm sm:text-base tracking-tight leading-none">
+                            Rahmat Hidayat Majid
+                        </span>
+                        <span class="text-[11px] font-semibold text-blue-800 mt-0.5 hidden sm:inline">
+                            Principal System Analyst
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+                    <a href="#profil" class="hover:text-blue-800 transition-colors">Profil</a>
+                    <a href="#kompetensi" class="hover:text-blue-800 transition-colors">Kompetensi Inti</a>
+                    <a href="#aceh-jaya-spotlight" class="text-blue-800 font-semibold hover:text-blue-950 transition-colors">Ekosistem Aceh Jaya</a>
+                    <a href="#pengalaman" class="hover:text-blue-800 transition-colors">Pengalaman</a>
+                    <a href="#portofolio" class="hover:text-blue-800 transition-colors">Portofolio Lainnya</a>
+                    <a href="#akademik" class="hover:text-blue-800 transition-colors">Akademik</a>
+                </nav>
+
+                <!-- Tombol Aksi Header -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer active:scale-95">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Cetak / Simpan PDF</span>
+                    </button>
+                    
+                    <!-- Tombol Menu Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#profil" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Profil System Analyst</a>
+            <a href="#kompetensi" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Kompetensi Inti</a>
+            <a href="#aceh-jaya-spotlight" class="block px-3 py-2 rounded-lg text-sm font-bold text-blue-800 bg-blue-50/70">Spotlight: Ekosistem Aceh Jaya</a>
+            <a href="#pengalaman" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Riwayat Pengalaman</a>
+            <a href="#portofolio" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Portofolio & Inisiatif Digital</a>
+            <a href="#akademik" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Pendidikan & Publikasi</a>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10 sm:space-y-12">
+
+        <!-- 1. HEADER & PROFIL SYSTEM ANALYST -->
+        <section id="profil" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-9 shadow-sm relative overflow-hidden">
+            <!-- Aksen Garis Atas Korporat -->
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-slate-900 via-blue-800 to-sky-600"></div>
+
+            <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 pt-1">
+                <div class="space-y-3.5 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-bold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-blue-800"></span>
+                        ENTERPRISE ARCHITECTURE &bull; SPBE INTEROPERABILITY &bull; E-GOVERNMENT
+                    </div>
+                    
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Rahmat Hidayat Majid
+                        </h1>
+                        <p class="mt-1.5 text-lg sm:text-xl font-bold text-blue-800">
+                            Principal System Analyst &amp; E-Government Enterprise Architect
+                        </p>
+                        <p class="mt-1.5 text-sm sm:text-base font-medium text-slate-600 leading-snug">
+                            Spesialis Perancangan Arsitektur Sistem Terintegrasi, Rekayasa Proses Bisnis (BPR), Interoperabilitas Data SPBE, &amp; Pengembangan Ekosistem Superapp Pemerintahan.
+                        </p>
+                    </div>
+
+                    <!-- Kontak & Lokasi -->
+                    <div class="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm text-slate-600 pt-1">
+                        <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                            <i class="fa-solid fa-location-dot text-blue-800"></i>
+                            Aceh (Banda Aceh / Calang, Aceh Jaya)
+                        </span>
+                        <a href="https://mitasen.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-800 font-semibold border border-slate-200 transition-colors">
+                            <i class="fa-solid fa-globe text-sky-600"></i>
+                            <span>mitasen.com</span>
+                        </a>
+                        <a href="https://scholar.google.com/scholar?q=Rahmat+Hidayat+Majid" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-800 font-semibold border border-slate-200 transition-colors">
+                            <i class="fa-solid fa-graduation-cap text-blue-800"></i>
+                            <span>Google Scholar Profile</span>
+                        </a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-800 font-semibold border border-slate-200 transition-colors">
+                            <i class="fa-brands fa-linkedin text-blue-700"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-800 font-semibold border border-slate-200 transition-colors">
+                            <i class="fa-brands fa-github text-slate-900"></i>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Dampak Arsitektur (Key Metrics) -->
+                <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5 shrink-0 border-t lg:border-t-0 lg:border-l border-slate-200 pt-4 lg:pt-0 lg:pl-6">
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                        <div class="text-lg sm:text-xl font-display font-extrabold text-slate-900">SPBE &amp; SSO</div>
+                        <div class="text-[11px] text-slate-600 font-medium">Integrasi Lintas SKPK</div>
+                    </div>
+                    <div class="bg-blue-50/60 rounded-xl p-3 border border-blue-200/80">
+                        <div class="text-lg sm:text-xl font-display font-extrabold text-blue-800">4+ Sistem Inti</div>
+                        <div class="text-[11px] text-slate-600 font-medium">Ekosistem Pemkab Aceh Jaya</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                        <div class="text-lg sm:text-xl font-display font-extrabold text-sky-700">End-to-End</div>
+                        <div class="text-[11px] text-slate-600 font-medium">Blueprint hingga Produksi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Eksekutif (Executive Summary) -->
+            <div class="mt-6 pt-5 border-t border-slate-200">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-file-signature"></i> Ringkasan Eksekutif (Executive Summary)
+                </h2>
+                <p class="text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+                    Principal System Analyst dan E-Government Enterprise Architect dengan rekam jejak teruji dalam menerjemahkan regulasi pemerintahan, kebijakan publik, serta alur birokrasi kompleks menjadi cetak biru arsitektur perangkat lunak yang terukur (<em>System Blueprint, BRD/SRS, ERD, Sequence/DFD Diagram, API Gateway &amp; Single Sign-On</em>). Berpengalaman memimpin perancangan ekosistem transformasi digital skala kabupaten di Pemerintah Kabupaten Aceh Jaya—mulai dari portal identitas tunggal (<strong>SIGOE SSO</strong>), superapp layanan publik terpadu (<strong>SAJAN</strong>), sistem monitoring kinerja daerah (<strong>TAJAGA</strong>), hingga platform musyawarah digital (<strong>MEUPAKAT</strong>)—serta mengawal eksekusi rekayasa <em>full-stack</em> lintas platform hingga tahap produksi.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. KOMPETENSI INTI SYSTEM ANALYST (CORE COMPETENCIES) -->
+        <section id="kompetensi" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Kompetensi Inti System Analyst</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Metodologi analisis sistem, tata kelola data &amp; keamanan identitas, serta kapabilitas eksekusi teknis</p>
+                </div>
+            </div>
+
+            <div id="skills-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                
+                <!-- Pilar 1: System Analysis & Architecture -->
+                <div class="skill-box bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center border border-blue-200 shrink-0">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">System Analysis &amp; Architecture</h3>
+                                <p class="text-[11px] text-slate-500 font-medium">Cetak Biru &amp; Pemodelan Proses Bisnis</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-50/70 border border-blue-200/80 text-xs font-semibold text-blue-900">Requirements Engineering (BRD, SRS, FSD)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">Business Process Re-engineering (BPR)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">UML &amp; BPMN 2.0 Modeling</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">Entity Relationship Diagram (ERD)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">Microservices &amp; Modular Monolith</span>
+                            <span class="px-2.5 py-1 rounded-md bg-blue-50/70 border border-blue-200/80 text-xs font-semibold text-blue-900">SPBE Interoperability</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 2: Identity, Security & Data Governance -->
+                <div class="skill-box bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-200 shrink-0">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Identity, Security &amp; Data Governance</h3>
+                                <p class="text-[11px] text-slate-500 font-medium">Autentikasi Terpusat &amp; Arsitektur Basis Data</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-sky-50/70 border border-sky-200/80 text-xs font-semibold text-sky-900">Single Sign-On (SSO / OAuth2 / OIDC)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">Role-Based Access Control (RBAC)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">Relational DB Design &amp; Optimization</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">SQL Server / SSMS</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">MySQL &amp; PostgreSQL</span>
+                            <span class="px-2.5 py-1 rounded-md bg-sky-50/70 border border-sky-200/80 text-xs font-semibold text-sky-900">Siskeudes &amp; Siswaskeudes DB Management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 3: Full-Stack & DevOps Execution -->
+                <div class="skill-box bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-900 flex items-center justify-center border border-slate-300 shrink-0">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Full-Stack &amp; DevOps Execution</h3>
+                                <p class="text-[11px] text-slate-500 font-medium">Implementasi Kode &amp; Otomatisasi Rilis</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">Laravel &amp; CodeIgniter 4 (PHP 8.3)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">Flutter (Android &amp; iOS)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">React &amp; Next.js</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">Node.js</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">RESTful API Design</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">GitHub Actions CI/CD, cPanel Git &amp; Vercel</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. SPOTLIGHT UTAMA: EKOSISTEM TRANSFORMASI DIGITAL KABUPATEN ACEH JAYA (2024 – 2026) -->
+        <section id="aceh-jaya-spotlight" class="bg-white rounded-2xl border-2 border-blue-800/20 p-6 sm:p-8 shadow-sm space-y-6">
+            <!-- Header Spotlight -->
+            <div class="border-b border-slate-200 pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-800 text-white text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-landmark-flag"></i> Flagship Case Studies &bull; 2024 – 2026
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Ekosistem Transformasi Digital Kabupaten Aceh Jaya
+                    </h2>
+                    <p class="text-sm text-slate-600">
+                        Peran: <strong class="text-slate-900 font-semibold">Tenaga Ahli Teknologi (System Analyst &amp; Lead Architect)</strong> — Dinas Komunikasi, Informatika dan Persandian (Diskominsa) Kab. Aceh Jaya
+                    </p>
+                </div>
+                <div class="no-print shrink-0">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+                        <i class="fa-solid fa-circle-info text-blue-800"></i>
+                        Klik kartu proyek untuk detail Cetak Biru Arsitektur
+                    </span>
+                </div>
+            </div>
+
+            <!-- Diagram / Visualisasi Arsitektur Ekosistem Terintegrasi Aceh Jaya -->
+            <div class="arch-diagram-box bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-blue-800"></i>
+                            Cetak Biru Arsitektur Ekosistem Terintegrasi Pemkab Aceh Jaya (SPBE Blueprint)
+                        </h3>
+                        <p class="text-xs text-slate-500">Topologi autentikasi terpusat (SIGOE SSO) yang menghubungkan kanal layanan publik, tata kelola kinerja, dan basis data gampong</p>
+                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded bg-white border border-slate-200 text-slate-600 self-start">
+                        OAuth2 / OIDC &amp; REST API Gateway
+                    </span>
+                </div>
+
+                <!-- Visualisasi Struktur 3 Lapisan (Presentation -> Identity & API Gateway -> Data Sources) -->
+                <div class="space-y-3">
+                    <!-- Layer 1: Kanal Aplikasi & Layanan -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <div class="bg-white rounded-xl border border-blue-200 p-3 shadow-xs">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-blue-800 mb-1">
+                                <span>KANAL PUBLIK</span>
+                                <i class="fa-solid fa-mobile-screen"></i>
+                            </div>
+                            <div class="font-bold text-slate-900 text-xs sm:text-sm">SAJAN Superapp</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Android, iOS &amp; Web Portal Warga</div>
+                        </div>
+                        <div class="bg-white rounded-xl border border-sky-200 p-3 shadow-xs">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-sky-700 mb-1">
+                                <span>ASPIRASI WARGA</span>
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+                            <div class="font-bold text-slate-900 text-xs sm:text-sm">SAJAN Lapor</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Disposisi Berjenjang SKPK Real-Time</div>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-300 p-3 shadow-xs">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1">
+                                <span>E-PERFORMANCE</span>
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div class="font-bold text-slate-900 text-xs sm:text-sm">TAJAGA</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Monitoring IKU &amp; Evaluasi Kinerja</div>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-300 p-3 shadow-xs">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1">
+                                <span>KOLABORASI DIGITAL</span>
+                                <i class="fa-solid fa-users-gear"></i>
+                            </div>
+                            <div class="font-bold text-slate-900 text-xs sm:text-sm">MEUPAKAT</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Musyawarah &amp; Tata Kelola Daerah</div>
+                        </div>
+                    </div>
+
+                    <!-- Konektor Panah Atas-Bawah -->
+                    <div class="flex items-center justify-around text-slate-400 text-xs py-0.5">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-arrows-up-down text-blue-800"></i> Token Auth</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-arrows-up-down text-sky-600"></i> JSON / REST</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-arrows-up-down text-blue-800"></i> RBAC Policy</span>
+                    </div>
+
+                    <!-- Layer 2: Fondasi Autentikasi & Interoperabilitas (SIGOE SSO) -->
+                    <div class="bg-slate-900 text-white rounded-xl p-3.5 sm:p-4 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start sm:items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-blue-800 flex items-center justify-center shrink-0 text-white">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Core Identity &amp; Interoperability Layer</div>
+                                <div class="text-sm sm:text-base font-bold">SIGOE SSO (<span class="font-mono text-xs text-slate-300">sigoe.acehjayakab.go.id</span>) &amp; API Gateway</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px]">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">Centralized IdP</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">Unified ASN/Warga RBAC</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">Audit Trail</span>
+                        </div>
+                    </div>
+
+                    <!-- Konektor Panah Bawah -->
+                    <div class="flex items-center justify-around text-slate-400 text-xs py-0.5">
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-database text-slate-600"></i> Sync ETL / SQL</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-cloud-arrow-down text-sky-600"></i> External API Feed</span>
+                    </div>
+
+                    <!-- Layer 3: Sumber Data & Ekosistem Gampong -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="bg-white rounded-xl border border-slate-200 p-3">
+                            <div class="text-[11px] font-bold text-slate-700">DATA KEUANGAN &amp; GAMPONG</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Sinkronisasi Siskeudes &amp; Siswaskeudes (SQL Server / SSMS) &amp; Surat Gampong</div>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-3">
+                            <div class="text-[11px] font-bold text-slate-700">INTEGRASI LAYANAN PUBLIK</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Ketersediaan Bed RSUD, Status Bansos, CCTV Lalu Lintas &amp; Cuaca Maritim BMKG</div>
+                        </div>
+                        <div class="bg-white rounded-xl border border-slate-200 p-3">
+                            <div class="text-[11px] font-bold text-slate-700">DATA KOMODITAS EKONOMI</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Pemantauan Harga Real-Time Kelapa Sawit, Nilam &amp; Perikanan Aceh Jaya</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 4 Proyek Utama Pemkab Aceh Jaya -->
+            <div id="aceh-jaya-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                
+                <!-- Proyek 1: SAJAN Superapp -->
+                <article class="aceh-jaya-card bg-slate-50/70 rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between hover:border-blue-800/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wide bg-blue-800 text-white">
+                                Proyek 01 &bull; Flagship Superapp
+                            </span>
+                            <span class="text-xs font-semibold text-blue-800">Google Play &amp; App Store</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">
+                            SAJAN Superapp (Smart Aceh Jaya Terdepan)
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-slate-900">Peran System Analyst:</strong> Merancang arsitektur superapp terintegrasi yang menyatukan berbagai layanan publik, informasi daerah, data terbuka, dan partisipasi warga dalam satu pintu (mendukung penilaian <em>Innovative Government Award / IGA</em>).
+                        </p>
+
+                        <!-- Modul & Fitur Kunci -->
+                        <div class="mt-3.5 space-y-2 bg-white rounded-xl p-3.5 border border-slate-200/90">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Modul &amp; Fitur Kunci yang Dirancang:</div>
+                            <ul class="space-y-1.5 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-blue-800 mt-0.5 shrink-0"></i>
+                                    <span><strong>SAJAN Lapor:</strong> Sistem pengaduan warga terintegrasi dengan alur disposisi berjenjang ke SKPK terkait dan pelacakan status penyelesaian secara <em>real-time</em>.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-blue-800 mt-0.5 shrink-0"></i>
+                                    <span><strong>Administrasi &amp; Surat Gampong Digital:</strong> Digitalisasi alur pengajuan surat tingkat desa/gampong hingga kabupaten.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-blue-800 mt-0.5 shrink-0"></i>
+                                    <span><strong>Modul Ekonomi &amp; Komoditas Lokal:</strong> Pemantauan harga komoditas unggulan Aceh Jaya (kelapa sawit, nilam, dan hasil perikanan) secara <em>real-time</em>.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-blue-800 mt-0.5 shrink-0"></i>
+                                    <span><strong>Kurasi &amp; Integrasi Data Publik Strategis:</strong> Cuaca maritim (BMKG), ketersediaan tempat tidur RSUD, CCTV lalu lintas, transparansi Dana Desa (Siskeudes), &amp; cek status bantuan sosial.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <a href="https://play.google.com/store/apps/details?id=com.diskominsaajay.sajan&hl=id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:underline">
+                            <i class="fa-brands fa-google-play"></i>
+                            <span>Lihat di Google Play Store</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button type="button" onclick="openCaseStudy('sajan')" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-blue-800 text-slate-800 hover:text-white border border-slate-300 hover:border-blue-800 text-xs font-semibold transition-colors cursor-pointer">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>Detail Arsitektur</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Proyek 2: SIGOE SSO -->
+                <article class="aceh-jaya-card bg-slate-50/70 rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between hover:border-blue-800/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white">
+                                Proyek 02 &bull; Identity &amp; SSO SPBE
+                            </span>
+                            <span class="text-xs font-semibold text-slate-600">sigoe.acehjayakab.go.id</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">
+                            SIGOE — Portal Single Sign-On (SSO) &amp; Manajemen Identitas Terpadu
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-slate-900">Peran System Analyst:</strong> Menganalisis fragmentasi autentikasi antar-aplikasi SKPK dan merancang arsitektur identitas tunggal (<em>Centralized Identity Provider</em>) berstandar SPBE untuk seluruh ASN dan layanan digital Pemkab Aceh Jaya.
+                        </p>
+
+                        <div class="mt-3.5 space-y-2 bg-white rounded-xl p-3.5 border border-slate-200/90">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Dampak Teknis &amp; Tata Kelola:</div>
+                            <ul class="space-y-1.5 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-shield-halved text-sky-600 mt-0.5 shrink-0"></i>
+                                    <span><strong>Standarisasi Protokol Otorisasi:</strong> Implementasi alur autentikasi terpusat (OAuth2 / OIDC) untuk mengeliminasi duplikasi kredensial di tiap aplikasi SKPK.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-user-lock text-sky-600 mt-0.5 shrink-0"></i>
+                                    <span><strong>Tata Kelola Hak Akses Terpusat (RBAC):</strong> Pemetaan matriks peran jabatan ASN dan operator layanan secara hierarkis dan teraudit.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-key text-sky-600 mt-0.5 shrink-0"></i>
+                                    <span><strong>Keamanan Pertukaran Token:</strong> Enkripsi sesi dan validasi token lintas modul aplikasi pemerintahan untuk kepatuhan keamanan SPBE.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <a href="https://sigoe.acehjayakab.go.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:underline">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>sigoe.acehjayakab.go.id</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button type="button" onclick="openCaseStudy('sigoe')" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-blue-800 text-slate-800 hover:text-white border border-slate-300 hover:border-blue-800 text-xs font-semibold transition-colors cursor-pointer">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>Detail Arsitektur</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Proyek 3: TAJAGA -->
+                <article class="aceh-jaya-card bg-slate-50/70 rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between hover:border-blue-800/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wide bg-sky-700 text-white">
+                                Proyek 03 &bull; E-Performance &amp; M&amp;E
+                            </span>
+                            <span class="text-xs font-semibold text-slate-600">tajaga.acehjayakab.go.id</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">
+                            TAJAGA — Sistem Informasi Monitoring &amp; Evaluasi Kinerja Daerah
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-slate-900">Peran System Analyst:</strong> Pemodelan alur pelaporan capaian kinerja instansi, perancangan struktur Indikator Kinerja Utama (IKU), dashboard analitik pimpinan, dan validasi data berjenjang untuk pengawasan kinerja pemerintahan di Kabupaten Aceh Jaya.
+                        </p>
+
+                        <div class="mt-3.5 space-y-2 bg-white rounded-xl p-3.5 border border-slate-200/90">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Spesifikasi Sistem Utama:</div>
+                            <ul class="space-y-1.5 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-chart-pie text-blue-800 mt-0.5 shrink-0"></i>
+                                    <span><strong>Pemodelan Matriks IKU &amp; Cascading Kinerja:</strong> Struktur relasi target dan realisasi kinerja antar unit kerja secara terukur.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-clipboard-check text-blue-800 mt-0.5 shrink-0"></i>
+                                    <span><strong>Workflow Verifikasi Berjenjang:</strong> Mekanisme validasi bukti dukung dan persetujuan berjenjang sebelum publikasi capaian.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <a href="https://tajaga.acehjayakab.go.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:underline">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>tajaga.acehjayakab.go.id</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button type="button" onclick="openCaseStudy('tajaga')" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-blue-800 text-slate-800 hover:text-white border border-slate-300 hover:border-blue-800 text-xs font-semibold transition-colors cursor-pointer">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>Detail Arsitektur</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Proyek 4: MEUPAKAT & Ekosistem Data Gampong -->
+                <article class="aceh-jaya-card bg-slate-50/70 rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between hover:border-blue-800/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wide bg-slate-700 text-white">
+                                Proyek 04 &bull; Kolaborasi &amp; Data Desa
+                            </span>
+                            <span class="text-xs font-semibold text-slate-600">Pemkab Aceh Jaya</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">
+                            MEUPAKAT &amp; Ekosistem Sinkronisasi Data Gampong
+                        </h3>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-slate-900">Peran System Analyst:</strong> Perancangan arsitektur antarmuka, struktur informasi, dan alur pengguna (<em>UX/System Flow</em>) untuk platform musyawarah/kolaborasi digital <strong>MEUPAKAT</strong> Pemerintah Kabupaten Aceh Jaya, serta sinkronisasi ekosistem data desa/keuangan (<strong>Siskeudes &amp; Siswaskeudes</strong> via SQL Server Management Studio).
+                        </p>
+
+                        <div class="mt-3.5 space-y-2 bg-white rounded-xl p-3.5 border border-slate-200/90">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cakupan Rekayasa Sistem &amp; Data:</div>
+                            <ul class="space-y-1.5 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-sitemap text-sky-600 mt-0.5 shrink-0"></i>
+                                    <span><strong>Information Architecture MEUPAKAT:</strong> Pemetaan alur partisipasi, dokumentasi hasil musyawarah, dan tindak lanjut kebijakan daerah.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-database text-sky-600 mt-0.5 shrink-0"></i>
+                                    <span><strong>Tata Kelola Database Siskeudes &amp; Siswaskeudes:</strong> Konsolidasi skema SQL Server (SSMS) untuk transparansi dan audit keuangan gampong.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-slate-600">
+                            <i class="fa-solid fa-server text-slate-400 mr-1"></i> SQL Server / SSMS &amp; System Flow
+                        </span>
+                        <button type="button" onclick="openCaseStudy('meupakat')" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-blue-800 text-slate-800 hover:text-white border border-slate-300 hover:border-blue-800 text-xs font-semibold transition-colors cursor-pointer">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>Detail Arsitektur</span>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 4. RIWAYAT PENGALAMAN PROFESIONAL (CAREER TIMELINE) -->
+        <section id="pengalaman" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Riwayat Pengalaman Profesional</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Rekam jejak karier sebagai System Analyst, Enterprise Architect, Konsultan IT, dan Tech Founder</p>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+                    <i class="fa-regular fa-calendar text-blue-800"></i> 2016 – Sekarang
+                </span>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="relative border-l-2 border-slate-200 ml-3 sm:ml-4 space-y-7">
+                    
+                    <!-- Pengalaman 1 (Utama: Diskominsa Aceh Jaya) -->
+                    <div class="experience-item relative pl-6 sm:pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-800 ring-4 ring-blue-100"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Tenaga Ahli Teknologi (System Analyst &amp; Lead Architect)
+                            </h3>
+                            <span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-800 text-white">
+                                2024 – 2026
+                            </span>
+                        </div>
+                        <div class="text-sm font-semibold text-blue-800 mt-0.5">
+                            Dinas Komunikasi, Informatika dan Persandian (Diskominsa) Kab. Aceh Jaya
+                        </div>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Memimpin analisis sistem, penyusunan cetak biru arsitektur SPBE, dan pengembangan ekosistem digital terintegrasi Pemerintah Kabupaten Aceh Jaya meliputi <strong>SAJAN Superapp</strong>, <strong>SAJAN Lapor</strong>, portal identitas tunggal <strong>SIGOE SSO</strong>, sistem monitoring kinerja <strong>TAJAGA</strong>, platform kolaborasi <strong>MEUPAKAT</strong>, serta integrasi basis data <strong>Siskeudes &amp; Siswaskeudes</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Pengalaman 2 -->
+                    <div class="experience-item relative pl-6 sm:pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-600 ring-4 ring-sky-50"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Founder &amp; Principal Product Architect
+                            </h3>
+                            <span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">
+                                2026 – Sekarang
+                            </span>
+                        </div>
+                        <div class="text-sm font-semibold text-slate-600 mt-0.5">Mitasen.com</div>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Merancang arsitektur produk dan mengembangkan platform <em>micro-SaaS</em> <strong>Mitasen.com</strong> yang menyediakan utilitas konversi dokumen harian, katalog aset logo vektor, dan template digital siap pakai dengan performa tinggi.
+                        </p>
+                    </div>
+
+                    <!-- Pengalaman 3 -->
+                    <div class="experience-item relative pl-6 sm:pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-800 ring-4 ring-slate-100"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Freelance Full-Stack Software Engineer &amp; AI Training Specialist
+                            </h3>
+                            <span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+                                2026
+                            </span>
+                        </div>
+                        <div class="text-sm font-semibold text-slate-600 mt-0.5">Scale AI / Outlier (Project SCA100 — Full Stack Software Engineers for AI Training via Upwork)</div>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Menyusun arsitektur solusi perangkat lunak <em>full-stack</em>, merancang pengujian edge-case, dan mengevaluasi kualitas kode skala kompleks untuk melatih model AI rekayasa perangkat lunak pada proyek global SCA100.
+                        </p>
+                    </div>
+
+                    <!-- Pengalaman 4 -->
+                    <div class="experience-item relative pl-6 sm:pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-slate-100"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Konsultan IT (System Analyst &amp; Data Specialist)
+                            </h3>
+                            <span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+                                2022 – 2023
+                            </span>
+                        </div>
+                        <div class="text-sm font-semibold text-slate-600 mt-0.5">Gugus Tugas Reforma Agraria (GTRA), Kantor Wilayah ATR/BPN Provinsi Aceh</div>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Menyusun spesifikasi kebutuhan sistem (SRS), merancang skema integrasi data lintas sektor, dan mendukung tata kelola basis data digital Gugus Tugas Reforma Agraria tingkat Provinsi Aceh.
+                        </p>
+                    </div>
+
+                    <!-- Pengalaman 5 -->
+                    <div class="experience-item relative pl-6 sm:pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-slate-100"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Founder &amp; System Architect
+                            </h3>
+                            <span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+                                2021
+                            </span>
+                        </div>
+                        <div class="text-sm font-semibold text-slate-600 mt-0.5">PT Wajada Giat Niaga</div>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Merancang arsitektur sistem informasi pemasaran dan manajemen inventaris properti pada startup perumahan digital di Aceh.
+                        </p>
+                    </div>
+
+                    <!-- Pengalaman 6 -->
+                    <div class="experience-item relative pl-6 sm:pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-slate-100"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Startup Incubator Manager
+                            </h3>
+                            <span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+                                2017 – 2020
+                            </span>
+                        </div>
+                        <div class="text-sm font-semibold text-slate-600 mt-0.5">Lembaga Inovasi dan Inkubator Bisnis, Universitas Malikussaleh</div>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Mengelola program inkubasi bisnis berbasis teknologi, membimbing validasi model bisnis dan arsitektur produk digital startup binaan, serta memfasilitasi hilirisasi riset kampus.
+                        </p>
+                    </div>
+
+                    <!-- Pengalaman 7 -->
+                    <div class="experience-item relative pl-6 sm:pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-slate-100"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                                Founder &amp; Product Developer
+                            </h3>
+                            <span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+                                2016 – 2017
+                            </span>
+                        </div>
+                        <div class="text-sm font-semibold text-slate-600 mt-0.5">Pajanlom.com</div>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Merancang dan membangun platform <em>marketplace</em> daring untuk digitalisasi rantai pasok produk kerajinan tangan (<em>handmade</em>) lokal Aceh.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PORTOFOLIO TAMBAHAN & INISIATIF DIGITAL (FILTERABLE) -->
+        <section id="portofolio" class="space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Direktori Proyek &amp; Inisiatif Digital</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Saring berdasarkan domain proyek: Ekosistem Aceh Jaya, Pemerintahan &amp; Enterprise, maupun Produk Digital &amp; SaaS</p>
+                </div>
+
+                <!-- Tab Filter Interaktif (Disembunyikan saat print) -->
+                <div class="no-print flex flex-wrap gap-1.5 bg-slate-200/80 p-1 rounded-xl self-start lg:self-auto" role="tablist" aria-label="Filter Kategori Portofolio">
+                    <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
+                        Semua Proyek
+                    </button>
+                    <button type="button" data-filter="aceh-jaya" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
+                        Ekosistem Aceh Jaya
+                    </button>
+                    <button type="button" data-filter="gov-enterprise" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
+                        Pemerintahan &amp; Enterprise
+                    </button>
+                    <button type="button" data-filter="saas-digital" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all cursor-pointer">
+                        Produk Digital &amp; SaaS
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Portofolio -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                
+                <!-- 1. SAJAN Superapp (Aceh Jaya + Gov) -->
+                <article data-category="aceh-jaya gov-enterprise" class="portfolio-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-800/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-50 text-blue-800 border border-blue-200">
+                                Ekosistem Aceh Jaya
+                            </span>
+                            <span class="text-[11px] font-medium text-slate-400">Superapp</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">SAJAN Superapp &amp; SAJAN Lapor</h3>
+                        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                            Arsitektur layanan publik terpadu Pemkab Aceh Jaya (Android &amp; iOS), pengaduan warga berjenjang, surat gampong, harga komoditas, &amp; integrasi data publik.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-500">Flutter &bull; REST API</span>
+                        <a href="https://play.google.com/store/apps/details?id=com.diskominsaajay.sajan&hl=id" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-800 hover:underline">
+                            Play Store <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 2. SIGOE SSO (Aceh Jaya + Gov) -->
+                <article data-category="aceh-jaya gov-enterprise" class="portfolio-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-800/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-50 text-blue-800 border border-blue-200">
+                                Ekosistem Aceh Jaya
+                            </span>
+                            <span class="text-[11px] font-medium text-slate-400">SSO / SPBE</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">SIGOE Single Sign-On</h3>
+                        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                            Centralized Identity Provider &amp; manajemen RBAC terpusat untuk mengintegrasikan seluruh aplikasi digital SKPK di Kabupaten Aceh Jaya.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-500">OAuth2 / OIDC &bull; RBAC</span>
+                        <a href="https://sigoe.acehjayakab.go.id" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-800 hover:underline">
+                            Kunjungi <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 3. TAJAGA & MEUPAKAT (Aceh Jaya + Gov) -->
+                <article data-category="aceh-jaya gov-enterprise" class="portfolio-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-800/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-50 text-blue-800 border border-blue-200">
+                                Ekosistem Aceh Jaya
+                            </span>
+                            <span class="text-[11px] font-medium text-slate-400">M&amp;E &amp; UX Flow</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">TAJAGA &amp; MEUPAKAT</h3>
+                        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                            Sistem monitoring evaluasi IKU daerah (TAJAGA) dan arsitektur alur pengguna platform musyawarah kolaborasi digital Pemkab Aceh Jaya (MEUPAKAT).
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-500">Laravel &bull; System Flow</span>
+                        <a href="https://tajaga.acehjayakab.go.id" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-800 hover:underline">
+                            tajaga.acehjayakab.go.id <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 4. Pengelolaan Database Siskeudes/Siswaskeudes (SSMS) -->
+                <article data-category="aceh-jaya gov-enterprise" class="portfolio-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-800/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-sky-50 text-sky-800 border border-sky-200">
+                                Pemerintahan &amp; Data
+                            </span>
+                            <span class="text-[11px] font-medium text-slate-400">SQL Server</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Database Siskeudes &amp; Siswaskeudes (SSMS)</h3>
+                        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                            Tata kelola basis data relasional, optimasi kueri, dan integrasi pelaporan keuangan desa/gampong menggunakan SQL Server Management Studio.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-500">MS SQL Server &bull; ETL</span>
+                        <span class="font-semibold text-slate-600">Data Governance</span>
+                    </div>
+                </article>
+
+                <!-- 5. GTRA ATR/BPN Provinsi Aceh -->
+                <article data-category="gov-enterprise" class="portfolio-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-800/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-sky-50 text-sky-800 border border-sky-200">
+                                Pemerintahan &amp; Enterprise
+                            </span>
+                            <span class="text-[11px] font-medium text-slate-400">2022 – 2023</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Sistem Informasi GTRA ATR/BPN Aceh</h3>
+                        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                            Analisis kebutuhan sistem, perancangan alur integrasi basis data pertanahan, dan dukungan digitalisasi Gugus Tugas Reforma Agraria Provinsi Aceh.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-500">SRS &bull; Data Integration</span>
+                        <span class="font-semibold text-slate-600">Kanwil ATR/BPN Aceh</span>
+                    </div>
+                </article>
+
+                <!-- 6. Mitasen.com -->
+                <article data-category="saas-digital" class="portfolio-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-sky-600/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-300">
+                                Produk Digital &amp; SaaS
+                            </span>
+                            <span class="text-[11px] font-medium text-slate-400">Micro-SaaS</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Mitasen.com</h3>
+                        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                            Platform utilitas konversi dokumen harian, repositori logo vektor merek, dan template digital siap pakai dengan arsitektur web modern berkecepatan tinggi.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-500">Next.js &bull; Document Tools</span>
+                        <a href="https://mitasen.com" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline">
+                            mitasen.com <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 7. Ayobimbel.com -->
+                <article data-category="saas-digital" class="portfolio-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-sky-600/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-300">
+                                Produk Digital &amp; SaaS
+                            </span>
+                            <span class="text-[11px] font-medium text-slate-400">EdTech</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Ayobimbel.com</h3>
+                        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                            Platform digital bimbingan belajar dan evaluasi pembelajaran daring untuk mendigitalisasi manajemen materi serta latihan siswa.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-500">Full-Stack &bull; EdTech</span>
+                        <a href="https://ayobimbel.com" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline">
+                            ayobimbel.com <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 8. Portofolio Kreator Digital (Canva Creator) -->
+                <article data-category="saas-digital" class="portfolio-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-sky-600/40 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-300">
+                                Produk Digital &amp; Desain Sistem Informasi
+                            </span>
+                            <span class="text-[11px] font-medium text-slate-400">Canva Creator</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Portofolio Kreator Digital (@canvalisa, @azpixel, Ummukha Edu)</h3>
+                        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                            Perancangan sistem desain template komersial minimalis, aset identitas visual bisnis, serta modul pembelajaran dan Lembar Kerja Siswa (LKS) terstruktur siap cetak bagi pendidik maupun UMKM.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-500">Design Systems &bull; Commercial &amp; Educational Templates</span>
+                        <span class="font-semibold text-slate-700">Verified Canva Creator</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 6. PENDIDIKAN, PUBLIKASI & REKAM JEJAK AKADEMIK -->
+        <section id="akademik" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-800">
+                        <i class="fa-solid fa-graduation-cap"></i> Pendidikan, Publikasi &amp; Rekam Jejak Akademik
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-900">Kontribusi Riset Ilmiah &amp; Inkubasi Inovasi Teknologi</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                            <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-book-journal-whills text-blue-800"></i> Publikasi Akademik Terindeks
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Karya ilmiah dan penelitian di bidang rekayasa sistem informasi, teknologi terapan, dan inovasi digital terindeks secara resmi di <strong>Google Scholar</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                            <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-building-columns text-sky-700"></i> Manajemen Inkubator Bisnis &amp; Teknologi
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Pengalaman manajerial memimpin <strong>Lembaga Inovasi dan Inkubator Bisnis Universitas Malikussaleh (2017–2020)</strong> dalam membina startup rintisan berbasis teknologi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+                    <a href="https://scholar.google.com/scholar?q=Rahmat+Hidayat+Majid" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Profil Google Scholar</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] no-print"></i>
+                    </a>
+                    <button onclick="window.print()" class="no-print inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                        <i class="fa-regular fa-file-pdf"></i>
+                        <span>Ekspor Dokumen PDF</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div>
+                &copy; 2026 <strong class="text-slate-800 font-semibold">Rahmat Hidayat Majid</strong> — Principal System Analyst &amp; E-Government Enterprise Architect.
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <span>Banda Aceh / Calang, Aceh Jaya</span>
+                <span>&bull;</span>
+                <a href="https://mitasen.com" target="_blank" rel="noopener noreferrer" class="hover:text-blue-800 font-medium">mitasen.com</a>
+                <span>&bull;</span>
+                <a href="https://sigoe.acehjayakab.go.id" target="_blank" rel="noopener noreferrer" class="hover:text-blue-800 font-medium">sigoe.acehjayakab.go.id</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Studi Kasus Arsitektur Aceh Jaya (Interaktif, disembunyikan saat print) -->
+    <div id="case-study-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-xl p-6 sm:p-7 space-y-5">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-blue-800 border border-blue-200 mb-1.5">
+                        Cetak Biru Arsitektur
+                    </span>
+                    <h3 id="modal-title" class="text-xl font-extrabold text-slate-900">Judul Proyek</h3>
+                    <p id="modal-subtitle" class="text-xs text-slate-500 mt-0.5">Subjudul</p>
+                </div>
+                <button type="button" onclick="closeCaseStudy()" aria-label="Tutup Modal" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="modal-body" class="space-y-4 text-sm text-slate-700 leading-relaxed">
+                <!-- Konten dinamis diisi melalui JavaScript -->
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-800 hover:bg-slate-900 text-white text-xs font-semibold transition-colors">
+                    <span>Buka Sistem / Aplikasi</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <button type="button" onclick="closeCaseStudy()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Interaktivitas: Filter Portofolio, Menu Mobile & Modal Detail Arsitektur -->
+    <script>
+        // Data Studi Kasus Arsitektur Sistem Aceh Jaya
+        const caseStudiesData = {
+            sajan: {
+                badge: 'Flagship Superapp • Diskominsa Aceh Jaya',
+                title: 'SAJAN Superapp & SAJAN Lapor',
+                subtitle: 'Arsitektur Layanan Publik Terpadu Lintas Platform (Android, iOS & Web)',
+                link: 'https://play.google.com/store/apps/details?id=com.diskominsaajay.sajan&hl=id',
+                html: `
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-800">1. Tantangan &amp; Analisis Kebutuhan (BRD/SRS)</div>
+                        <p class="text-xs sm:text-sm text-slate-700">Layanan informasi publik, pengaduan masyarakat, administrasi surat gampong, dan data strategis daerah sebelumnya tersebar di berbagai kanal terpisah sehingga menyulitkan akses warga dan evaluasi pimpinan.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-800">2. Desain Arsitektur &amp; Interoperabilitas</div>
+                        <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm text-slate-700">
+                            <li><strong>Modular Superapp Architecture:</strong> Klien mobile Flutter terhubung ke API Gateway terpusat yang mengorkestrasi layanan internal (SAJAN Lapor, Surat Gampong) dan umpan data eksternal (BMKG maritim, RSUD, Bansos, Siskeudes).</li>
+                            <li><strong>Workflow Disposisi SAJAN Lapor:</strong> Pemodelan status tiket pengaduan dengan routing otomatis ke admin SKPK terkait, SLA pemantauan, dan notifikasi real-time ke pelapor.</li>
+                            <li><strong>Kurasi Komoditas &amp; Transparansi:</strong> Struktur basis data harga komoditas lokal (sawit, nilam, perikanan) serta agregasi data APBG/Dana Desa.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            sigoe: {
+                badge: 'Identity Provider & SPBE • sigoe.acehjayakab.go.id',
+                title: 'SIGOE Single Sign-On (SSO)',
+                subtitle: 'Centralized Authentication & Role-Based Access Control (RBAC) Pemkab Aceh Jaya',
+                link: 'https://sigoe.acehjayakab.go.id',
+                html: `
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-800">1. Masalah Fragmentasi Identitas</div>
+                        <p class="text-xs sm:text-sm text-slate-700">Setiap aplikasi SKPK sebelumnya mengelola tabel pengguna dan mekanisme login sendiri, menimbulkan risiko keamanan kredensial dan menghambat integrasi lintas sistem SPBE.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-800">2. Cetak Biru Arsitektur SSO</div>
+                        <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm text-slate-700">
+                            <li><strong>Centralized Identity Provider (IdP):</strong> Standarisasi protokol OAuth2 / OIDC sehingga ASN cukup menggunakan satu identitas terverifikasi untuk mengakses seluruh ekosistem aplikasi Pemkab Aceh Jaya.</li>
+                            <li><strong>Granular RBAC Matrix:</strong> Pemisahan otentikasi (siapa pengguna) dan otorisasi (hak akses spesifik per aplikasi/modul SKPK).</li>
+                            <li><strong>Security &amp; Audit Logging:</strong> Pencatatan jejak aktivitas login, manajemen masa berlaku token, dan pencabutan akses terpusat.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            tajaga: {
+                badge: 'E-Performance & M&E • tajaga.acehjayakab.go.id',
+                title: 'TAJAGA — Monitoring & Evaluasi Kinerja Daerah',
+                subtitle: 'Pemodelan Indikator Kinerja Utama (IKU) & Validasi Berjenjang',
+                link: 'https://tajaga.acehjayakab.go.id',
+                html: `
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-800">1. Rekayasa Proses Bisnis Pelaporan Kinerja</div>
+                        <p class="text-xs sm:text-sm text-slate-700">Mengubah proses kompilasi laporan kinerja manual menjadi alur pelaporan digital berbasis indikator terstruktur yang dapat dipantau secara berkala oleh pimpinan daerah.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-800">2. Desain Basis Data &amp; Analitik</div>
+                        <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm text-slate-700">
+                            <li><strong>Relasi Entitas IKU &amp; Realisasi:</strong> Perancangan ERD yang memetakan sasaran strategis, target periodik, realisasi fisik/anggaran, serta dokumen bukti dukung.</li>
+                            <li><strong>Dashboard Eksekutif:</strong> Visualisasi tingkat ketercapaian tiap SKPK untuk mempercepat pengambilan keputusan evaluasi kinerja.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            meupakat: {
+                badge: 'Kolaborasi & Tata Kelola Data Desa • Pemkab Aceh Jaya',
+                title: 'MEUPAKAT & Ekosistem Data Gampong (Siskeudes)',
+                subtitle: 'Information Architecture, UX System Flow & Konsolidasi SQL Server',
+                link: 'https://sigoe.acehjayakab.go.id',
+                html: `
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-800">1. Perancangan Sistem MEUPAKAT</div>
+                        <p class="text-xs sm:text-sm text-slate-700">Menyusun arsitektur informasi, alur pengguna (<em>user &amp; system flow</em>), dan struktur antarmuka platform musyawarah serta kolaborasi digital Pemerintah Kabupaten Aceh Jaya agar mudah digunakan oleh pemangku kepentingan daerah.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-blue-800">2. Tata Kelola Database Siskeudes &amp; Siswaskeudes</div>
+                        <p class="text-xs sm:text-sm text-slate-700">Mengelola dan menyinkronkan basis data keuangan serta pengawasan desa (Siskeudes &amp; Siswaskeudes) menggunakan SQL Server Management Studio (SSMS) untuk mendukung transparansi Dana Desa pada ekosistem layanan publik.</p>
+                    </div>
+                `
+            }
+        };
+
+        function openCaseStudy(key) {
+            const data = caseStudiesData[key];
+            if (!data) return;
+
+            document.getElementById('modal-badge').textContent = data.badge;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-subtitle').textContent = data.subtitle;
+            document.getElementById('modal-body').innerHTML = data.html;
+            document.getElementById('modal-link').href = data.link;
+
+            const modal = document.getElementById('case-study-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCaseStudy() {
+            const modal = document.getElementById('case-study-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Toggle Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // Tutup modal saat klik area backdrop atau tombol Escape
+            const modal = document.getElementById('case-study-modal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeCaseStudy();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeCaseStudy();
+            });
+
+            // Filter Kategori Portofolio
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const selectedCategory = button.getAttribute('data-filter');
+
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-white', 'text-slate-900', 'shadow-sm');
+                        btn.classList.add('text-slate-700');
+                    });
+                    button.classList.add('active', 'bg-white', 'text-slate-900', 'shadow-sm');
+                    button.classList.remove('text-slate-700');
+
+                    portfolioCards.forEach(card => {
+                        const cardCategories = (card.getAttribute('data-category') || '').split(' ');
+                        if (selectedCategory === 'all' || cardCategories.includes(selectedCategory)) {
+                            card.classList.remove('hidden-card');
+                        } else {
+                            card.classList.add('hidden-card');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
