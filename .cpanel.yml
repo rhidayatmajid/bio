@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# cPanel Git Deploy Hook Script
+# File: .cpanel.yml (letakkan di root repository)
+
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/ayobimbe/public_html/rahmat
+    - /bin/bash $DEPLOYPATH/deploy.sh
