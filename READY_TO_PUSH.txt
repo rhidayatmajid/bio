@@ -1,0 +1,68 @@
+╔════════════════════════════════════════════════════════════════╗
+║          ✅ CODE SUDAH DI-COMMIT - SIAP PUSH!                 ║
+╚════════════════════════════════════════════════════════════════╝
+
+📦 Project: rahmat-bio
+🌐 Target: rahmat.mitasen.com
+📂 Repo: https://github.com/rhidayatmajid/bio
+
+════════════════════════════════════════════════════════════════
+
+🎯 PILIHAN UNTUK ANDA:
+
+════════════════════════════════════════════════════════════════
+   OPSI A: PUSH DULU, SECRETS NANTI (RECOMMENDED!)
+════════════════════════════════════════════════════════════════
+
+✅ Kita push code dulu ke GitHub
+✅ Nanti secrets ditambahkan manual via browser (mudah!)
+✅ Deployment akan jalan setelah secrets ditambahkan
+
+JALANKAN SEKARANG:
+
+   git push -u origin main --force
+
+Setelah push berhasil:
+1. Buka: https://github.com/rhidayatmajid/bio/settings/secrets/actions
+2. Klik "New repository secret" 
+3. Tambah 3 secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+4. Deployment otomatis jalan!
+
+════════════════════════════════════════════════════════════════
+   OPSI B: GUNAKAN GITHUB CLI (OTOMATIS)
+════════════════════════════════════════════════════════════════
+
+Install GitHub CLI dulu:
+
+   winget install --id GitHub.cli
+
+Login:
+
+   gh auth login
+
+Set secrets (ganti dengan info FTP Anda):
+
+   gh secret set FTP_SERVER --body "ftp.mitasen.com"
+   gh secret set FTP_USERNAME --body "username_anda"
+   gh secret set FTP_PASSWORD --body "password_anda"
+
+Push:
+
+   git push -u origin main --force
+
+════════════════════════════════════════════════════════════════
+
+💡 REKOMENDASI SAYA: 
+
+Gunakan OPSI A (push dulu, secrets manual via browser)
+Karena lebih cepat dan mudah!
+
+════════════════════════════════════════════════════════════════
+
+🚀 COMMAND BERIKUTNYA:
+
+   git push -u origin main --force
+
+════════════════════════════════════════════════════════════════
+
+Mau push sekarang? Ketik "ya" dan saya akan jalankan! 💪
